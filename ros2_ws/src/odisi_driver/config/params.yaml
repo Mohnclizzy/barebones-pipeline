@@ -1,0 +1,15 @@
+odisi_driver:
+  ros__parameters:
+    frame_id: "odisi_frame"
+    topic_namespace: "odisi"
+    publish_temperature: true
+    reconnect_delay_s: 2.0
+
+    # Map OMSP JSON fields → internal names
+    # Adjust keys here to match your instrument software version.
+    key_map:
+      channel: "channel"
+      sensor_id: "sensor_id"
+      positions: "positions_m"
+      strain: "strain_microstrain"
+      temperature: "temperature_c"
