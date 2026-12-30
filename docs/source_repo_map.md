@@ -1,24 +1,22 @@
-# Source Repo Map
+# Pipeline components
 
-This repo is a stripped experiment pipeline copied from `odisi_ros2_repo`.
+This repository contains the strain, force and motion components of `odisi_ros2_repo`. It supports a single experiment workflow from sensor acquisition through CSV export and shape reconstruction.
 
-## Kept
+## Included components
 
-- `odisi_msgs`: message definitions for ODiSI scans/status.
-- `driver_node.py`: Luna ODiSI TCP stream into ROS 2.
-- `omsp_client.py`, `parser.py`: networking and JSON parsing helpers for the driver.
-- `linear_force.py`: main motor + force gauge + strain CSV experiment.
-- `shape_model.py`, `calib_surface.py`: strain-to-shape math.
-- `live_plot.py`, `live_plot_last30cm.py`: live strain plotting.
-- `live_shape_plot.py`: live reconstructed shape plotting.
-- `manual_motor_reset.py`: useful emergency/manual motor utility from the lab repo.
+| Source | Role |
+| --- | --- |
+| [`odisi_msgs`](../ros2_ws/src/odisi_msgs/msg) | Defines scan and status messages. |
+| [`omsp_client.py`](../ros2_ws/src/odisi_driver/odisi_driver/omsp_client.py) and [`parser.py`](../ros2_ws/src/odisi_driver/odisi_driver/parser.py) | Read the TCP stream and parse ODiSI messages. |
+| [`driver_node.py`](../ros2_ws/src/odisi_driver/odisi_driver/driver_node.py) | Publishes scans and status updates to ROS 2. |
+| [`linear_force.py`](../ros2_ws/src/odisi_driver/odisi_driver/linear_force.py) | Combines motor position, force gauge readings and strain in a trial CSV. |
+| [`shape_model.py`](../ros2_ws/src/odisi_driver/odisi_driver/shape_model.py) and [`calib_surface.py`](../ros2_ws/src/odisi_driver/odisi_driver/calib_surface.py) | Convert strain to curvature and reconstruct the fiber centerline. |
+| [`live_plot.py`](../ros2_ws/src/odisi_driver/odisi_driver/live_plot.py) and [`live_plot_last30cm.py`](../ros2_ws/src/odisi_driver/odisi_driver/live_plot_last30cm.py) | Display strain across the fiber or its final 30 cm. |
+| [`live_shape_plot.py`](../ros2_ws/src/odisi_driver/odisi_driver/live_shape_plot.py) | Plots the reconstructed shape. |
+| [`manual_motor_reset.py`](../ros2_ws/src/odisi_driver/odisi_driver/manual_motor_reset.py) | Provides the original lab's manual motor reset utility. |
 
-## Removed
+## Components outside this pipeline
 
-- Vicon SDK/bridge.
-- PicoSDK/thermocouple logging.
-- Docker/Jazzy workflow.
-- UDP bridge scripts.
-- old rosbag and generated cache files.
+The original project's Vicon bridge, PicoSDK thermocouple logger, Docker and ROS 2 Jazzy setup, UDP bridge, recorded bags and generated caches are excluded.
 
-The point is to give Mario a clean starting repo for running his own experiments without digging through every lab-side tool.
+See the [offline shape example](../README.md#try-the-shape-model-without-hardware) or the [lab workflow](lab_trial_steps.md).
